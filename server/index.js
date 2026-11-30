@@ -34,7 +34,12 @@ export function createApp() {
       await ensureDatabaseReady();
       res.json({ ok: true, service: 'birusa-bay-api', db: 'postgresql' });
     } catch (err) {
-      res.status(500).json({ ok: false, error: 'Database connection error' });
+      console.error('Healthcheck DB error:', err);
+      res.status(500).json({
+        ok: false,
+        hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
+        error: err instanceof Error ? err.message : 'Database connection error',
+      });
     }
   });
 
@@ -64,7 +69,10 @@ export function createApp() {
       }
       res.json({ bookings: filtered.slice().reverse() });
     } catch (err) {
-      res.status(500).json({ error: 'Не удалось загрузить бронирования из базы данных' });
+      console.error('GET /api/bookings error:', err);
+      res.status(500).json({
+        error: err instanceof Error ? `Ошибка БД: ${err.message}` : 'Не удалось загрузить бронирования из базы данных',
+      });
     }
   });
 

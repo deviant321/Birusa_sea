@@ -10,17 +10,30 @@ const { Pool } = pg;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LEGACY_JSON_FILE = path.resolve(__dirname, '..', 'data', 'bookings.json');
 
+const rawDatabaseUrl = process.env.DATABASE_URL ? process.env.DATABASE_URL.trim() : '';
+
 const isLocalDatabase =
-  !process.env.DATABASE_URL ||
-  process.env.DATABASE_URL.includes('127.0.0.1') ||
-  process.env.DATABASE_URL.includes('localhost');
+  !rawDatabaseUrl ||
+  rawDatabaseUrl.includes('127.0.0.1') ||
+  rawDatabaseUrl.includes('localhost');
+
+function sanitizeConnectionString(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    u.searchParams.delete('sslmode');
+    return u.toString();
+  } catch {
+    return urlStr;
+  }
+}
 
 const pool = new Pool(
-  process.env.DATABASE_URL
+  rawDatabaseUrl
     ? {
-        connectionString: process.env.DATABASE_URL,
+        connectionString: isLocalDatabase ? rawDatabaseUrl : sanitizeConnectionString(rawDatabaseUrl),
         ssl: isLocalDatabase ? false : { rejectUnauthorized: false },
         max: process.env.VERCEL ? 3 : 10,
+        connectionTimeoutMillis: 10000,
       }
     : {
         host: process.env.PGHOST || '127.0.0.1',
@@ -29,6 +42,7 @@ const pool = new Pool(
         password: process.env.PGPASSWORD,
         database: process.env.PGDATABASE || 'birusa_bay',
         max: process.env.VERCEL ? 3 : 10,
+        connectionTimeoutMillis: 10000,
       }
 );
 
@@ -139,6 +153,9 @@ function mapRowToBooking(row) {
 let initPromise = null;
 
 export async function ensureDatabaseReady() {
+  if (process.env.VERCEL && !rawDatabaseUrl) {
+    throw new Error('DATABASE_URL не задана в Environment Variables на Vercel');
+  }
   if (!initPromise) {
     initPromise = (async () => {
       await pool.query(`
@@ -192,7 +209,10 @@ export async function ensureDatabaseReady() {
           await insertBooking(booking, true);
         }
       }
-    })();
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
   }
   return initPromise;
 }
