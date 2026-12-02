@@ -1,4 +1,4 @@
-import { Anchor, CalendarCheck2, Compass, Home, Waves } from 'lucide-react';
+import { CalendarCheck2, Compass, Home, Waves } from 'lucide-react';
 import type { WeatherSnapshot } from '../types';
 
 interface NavbarProps {
@@ -10,17 +10,19 @@ interface NavbarProps {
 export function Navbar({ weather, activeBookingsCount, onOpenMyBookings }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-taiga-900/10 bg-sand-50/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-taiga-900 text-sand-50 shadow-sm transition-transform group-hover:scale-105">
-            <Anchor className="h-5 w-5 text-cedar-300" />
-          </div>
+          <img
+            src="/images/logo-24more.jpg"
+            alt="24 Море — Красноярское море"
+            className="h-11 w-11 rounded-full bg-white object-cover ring-2 ring-taiga-900/15 shadow-sm transition-transform group-hover:scale-105"
+          />
           <div>
-            <div className="font-display text-xl font-bold leading-none tracking-tight text-taiga-950">
-              Бухта Бирюса
+            <div className="font-display text-2xl font-bold leading-none tracking-tight text-taiga-950">
+              24 Море
             </div>
-            <div className="text-[11px] font-medium uppercase tracking-widest text-taiga-700">
-              Красноярское море • Шумиха
+            <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-widest text-cedar-600">
+              На море без перелётов
             </div>
           </div>
         </a>
@@ -28,15 +30,15 @@ export function Navbar({ weather, activeBookingsCount, onOpenMyBookings }: Navba
         <nav className="hidden items-center gap-7 text-sm font-medium text-taiga-800 md:flex">
           <a href="#boats" className="flex items-center gap-1.5 transition hover:text-cedar-600">
             <Compass className="h-4 w-4 text-cedar-500" />
-            Катера и маршруты
+            Прогулки по воде
           </a>
           <a href="#cabins" className="flex items-center gap-1.5 transition hover:text-cedar-600">
             <Home className="h-4 w-4 text-cedar-500" />
-            Домики
+            Проживание
           </a>
           <a href="#leisure" className="flex items-center gap-1.5 transition hover:text-cedar-600">
             <Waves className="h-4 w-4 text-cedar-500" />
-            Просто отдых
+            Досуг и баня
           </a>
           <a href="#map" className="transition hover:text-cedar-600">
             Карта акватории

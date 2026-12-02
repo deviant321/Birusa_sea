@@ -13,9 +13,9 @@ interface HeroSectionProps {
 
 export function HeroSection({ boats, cabins, leisure, weather, onQuickBook }: HeroSectionProps) {
   const [tab, setTab] = useState<BookingType>('boat');
-  const [boatId, setBoatId] = useState(boats[0]?.id || 'boat-enisey-700');
-  const [cabinId, setCabinId] = useState(cabins[0]?.id || 'cabin-kedr-aframe');
-  const [leisureId, setLeisureId] = useState(leisure[0]?.id || 'leisure-floating-banya');
+  const [boatId, setBoatId] = useState(boats[0]?.id || 'boat-celebrity-200');
+  const [cabinId, setCabinId] = useState(cabins[0]?.id || 'cabin-beregovaya-villa');
+  const [leisureId, setLeisureId] = useState(leisure[0]?.id || 'leisure-banya-drovah');
 
   const [date, setDate] = useState(offsetIsoDate(1));
   const [startTime, setStartTime] = useState('12:30');
@@ -73,17 +73,17 @@ export function HeroSection({ boats, cabins, leisure, weather, onQuickBook }: He
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-cedar-300 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
-            40 минут от Красноярска • Залив Шумиха и Бирюса
+            24 Море • Красноярское водохранилище
           </div>
 
           <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Красноярское море: катера, тёплые домики и тишина тайги
+            На море — без перелётов!
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/90 sm:text-lg">
-            Отправляйтесь на скоростном катере к Царским воротам, просыпайтесь в панорамном A-frame
-            с кедровым чаном или приезжайте просто отдохнуть на день — в плавучую баню, на SUP и к
-            мангалу у самой воды.
+            Уютная база отдыха на берегу Красноярского моря. Прогулки по воде на катерах Celebrity 200
+            и Yamaha FR-21, катамаран UREX без капитана, летние и зимние домики, русская банька на
+            дровах и SUP-борды.
           </p>
 
           {weather && (

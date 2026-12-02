@@ -113,7 +113,7 @@ export function ReservoirMap({ points, boats, onBookPoint }: ReservoirMapProps) 
                       fontSize="2.7"
                       fontWeight={isSelected ? '700' : '500'}
                     >
-                      {pt.name.replace('База «Бухта Бирюса» и марина', 'Марина «Бирюса»')}
+                      {pt.name.replace('База «24 Море» и причал', 'База «24 Море»')}
                     </text>
                   </g>
                 );
@@ -180,9 +180,9 @@ export function ReservoirMap({ points, boats, onBookPoint }: ReservoirMapProps) 
                 onClick={() =>
                   onBookPoint({
                     type: 'boat',
-                    itemId: recommendedBoat?.id || 'boat-enisey-700',
+                    itemId: recommendedBoat?.id || 'boat-celebrity-200',
                     routeId: recommendedBoat?.recommendedRouteId,
-                    durationHours: recommendedBoat?.minHours || 3,
+                    durationHours: recommendedBoat?.minHours || 2,
                     guests: 4,
                   })
                 }

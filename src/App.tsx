@@ -54,10 +54,12 @@ export function App() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-sand-50 text-taiga-900">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-taiga-900 text-cedar-300">
-            <Anchor className="h-6 w-6" />
-          </div>
-          <p className="mt-3 text-sm font-semibold">Готовим причал и каталог «Бухты Бирюса»...</p>
+          <img
+            src="/images/logo-24more.jpg"
+            alt="24 Море"
+            className="mx-auto h-14 w-14 animate-pulse rounded-full object-cover shadow-md"
+          />
+          <p className="mt-3 text-sm font-semibold">Готовим причал и каталог «24 Море»...</p>
         </div>
       </div>
     );
@@ -129,13 +131,22 @@ export function App() {
       <footer className="border-t border-white/10 bg-taiga-950 py-12 text-sand-200">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
           <div>
-            <div className="flex items-center gap-2.5 text-white">
-              <Anchor className="h-5 w-5 text-cedar-300" />
-              <span className="font-display text-2xl font-bold">Бухта Бирюса</span>
+            <div className="flex items-center gap-3 text-white">
+              <img
+                src="/images/logo-24more.jpg"
+                alt="24 Море"
+                className="h-10 w-10 rounded-full bg-white object-cover"
+              />
+              <div>
+                <span className="font-display text-2xl font-bold leading-none">24 Море</span>
+                <div className="text-[11px] uppercase tracking-wider text-cedar-300">
+                  На море без перелётов
+                </div>
+              </div>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-sand-200/75">
-              Парк-отель и яхт-причал на берегу Красноярского водохранилища. Прогулки к Царским
-              воротам, тёплые таёжные домики и отдых у воды круглый год.
+              Уютная база отдыха на берегу Красноярского моря. Прогулки по воде до ноября, летнее и
+              зимнее проживание, русская банька на дровах и зимние сани.
             </p>
           </div>
 
@@ -143,23 +154,25 @@ export function App() {
             <div className="font-bold uppercase tracking-wider text-white">Как добраться</div>
             <div className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cedar-300" />
-              <span>Красноярский край, г. Дивногорск, залив Шумиха, причал №1 «Бухта Бирюса»</span>
+              <span>Красноярское водохранилище, залив Шумиха, база отдыха «24 Море»</span>
             </div>
             <div className="flex items-center gap-2">
               <Car className="h-4 w-4 shrink-0 text-cedar-300" />
-              <span>40 минут по трассе Р-257 от центра Красноярска, охраняемая парковка</span>
+              <span>Удобный подъезд от Дивногорска и Красноярска, парковка на территории</span>
             </div>
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="font-bold uppercase tracking-wider text-white">Связь и часы работы</div>
+            <div className="font-bold uppercase tracking-wider text-white">Бронирование и вопросы</div>
             <div className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-cedar-300" />
-              <span>+7 (391) 204-88-15 • Дежурный капитан и администратор</span>
+              <a href="tel:+79994406557" className="font-semibold text-white hover:text-cedar-300">
+                +7 (999) 440-65-57
+              </a>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 shrink-0 text-cedar-300" />
-              <span>Выход катеров: 06:00 — 21:30 • Заселение в домики: с 15:00</span>
+              <span>MAX • VK • TG • Ежедневные выходы на воду и заезды в домики</span>
             </div>
           </div>
         </div>
